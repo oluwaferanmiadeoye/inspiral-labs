@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.cdnfonts.com/css/aventa-personal-use-only"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="logo.svg" type="image/x-icon" />
+    <script
+      src="https://kit.fontawesome.com/87ceb389a2.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="media-queries.css" />
+    <title>Inspiral Labs</title>
+  </head>
+  <body>
+    <nav class="main-nav">
+      <div class="logo">
+        <img src="logo.svg" />
+        <h2>Inspiral Labs</h2>
+      </div>
+
+      <!-- Mobile toggle -->
+      <button
+        class="mobile-toggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#faq">FAQs</a></li>
+      </ul>
+      <div class="plan">
+        <a href="#pricing" class="btn plans"><span>Plans and pricing</span></a>
+      </div>
+    </nav>
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-menu" aria-hidden="true">
+      <div class="mobile-menu-inner">
+        <button class="mobile-close" aria-label="Close navigation">×</button>
+        <ul class="mobile-links">
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#work">Our Work</a></li>
+          <li><a href="#faq">FAQs</a></li>
+        </ul>
+        <div class="mobile-cta">
+          <a href="#pricing" class="btn plans"
+            ><span>Plans and pricing</span></a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="left"></div>
+      <div class="main">
+        <div class="available">
+          <div class="dot"></div>
+          <h2>Available For New Projects</h2>
+        </div>
+        <div class="main-text">
+          Founder-Led Design
+          <br />
+          For Startups
+        </div>
+        <div class="founding">Designing like we’re on the founding team</div>
+        <div class="plan">
+          <a href="#pricing" class="btn plans"
+            ><span>Plans and pricing</span></a
+          >
+        </div>
+        <div class="images">
+          <!-- Image slides -->
+          <div class="image-slide active">
+            <img src="img1.png" />
+          </div>
+          <div class="image-slide">
+            <img src="img2.png" />
+          </div>
+          <div class="image-slide">
+            <img src="img3.png" />
+          </div>
+          <div class="image-slide">
+            <img src="img4.png" />
+          </div>
+          <div class="image-slide">
+            <img src="img5.png" />
+          </div>
+          <div class="image-slide">
+            <img src="img6.png" />
+          </div>
+          <div class="image-slide">
+            <img src="img7.png" />
+          </div>
+          <div class="image-slide">
+            <img src="img8.png" />
+          </div>
+
+          <!-- Progress indicators -->
+          <div class="progress-indicators">
+            <div class="progress-dot active" data-slide="0"></div>
+            <div class="progress-dot" data-slide="1"></div>
+            <div class="progress-dot" data-slide="2"></div>
+            <div class="progress-dot" data-slide="3"></div>
+            <div class="progress-dot" data-slide="4"></div>
+            <div class="progress-dot" data-slide="5"></div>
+            <div class="progress-dot" data-slide="6"></div>
+            <div class="progress-dot" data-slide="7"></div>
+          </div>
+        </div>
+      </div>
+      <div class="right"></div>
+    </div>
+
+    <!-- Trusted -->
+
+    <div class="trusted">
+      <h2>Trusted By</h2>
+      <div class="partners">
+        <img src="solana.png" alt="" />
+        <img src="Keiko.png" alt="" />
+        <img src="Superteam.png" alt="" />
+        <img src="native.png" alt="" />
+        <img src="aot.png" alt="" />
+        <img src="pistachio.png" alt="" />
+      </div>
+    </div>
+
+    <!-- What we do -->
+
+    <div class="what-we-do" id="services">
+      <h2>What we offer</h2>
+      <div class="services">
+        <div class="service">
+          <div class="what-images">
+            <img src="keiko-big.png" alt="" />
+            <img src="img1.png" alt="" />
+          </div>
+          <div class="what-text">
+            <h2>Brand Identity</h2>
+            <div class="what-bullet">
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Brand design</h4>
+              </div>
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Logo design</h4>
+              </div>
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Guidelines</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="service">
+          <div class="what-images">
+            <img src="trading.png" alt="" />
+            <img src="product2.png" alt="" />
+          </div>
+          <div class="what-text">
+            <h2>Product design</h2>
+            <div class="what-bullet">
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>UI/UX</h4>
+              </div>
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Design Systems</h4>
+              </div>
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Prototype</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="service">
+          <div class="what-images">
+            <img src="motiondesign.png" alt="" />
+          </div>
+          <div class="what-text">
+            <h2>Motion Design</h2>
+            <div class="what-bullet">
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Animations</h4>
+              </div>
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Motion assets</h4>
+              </div>
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Launch video</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="service">
+          <div class="what-images">
+            <img src="visual1.png" alt="" />
+            <img src="visual2.png" alt="" />
+          </div>
+          <div class="what-text">
+            <h2>Visual design</h2>
+            <div class="what-bullet">
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Flyers</h4>
+              </div>
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Art Illustration</h4>
+              </div>
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Visual direction</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="service">
+          <div class="what-images">
+            <img src="pitch1.png" alt="" />
+            <img src="pitch2.png" alt="" />
+          </div>
+          <div class="what-text">
+            <h2>Pitch decks</h2>
+            <div class="what-bullet">
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Presentation</h4>
+              </div>
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Slide design</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="service">
+          <div class="what-images">
+            <img src="dev1.png" alt="" />
+            <img src="dev2.png" alt="" />
+          </div>
+          <div class="what-text">
+            <h2>Landing page & No code dev</h2>
+            <div class="what-bullet">
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Landing Pages</h4>
+              </div>
+              <div class="bullet">
+                <div class="dot no"></div>
+                <h4>Interactive UI</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Works Section -->
+
+    <section class="recent-works" id="work">
+      <h2 class="recent-title">Our recent works</h2>
+      <p class="recent-sub">A share of what we can provide</p>
+      <div class="recent-tabs">
+        <button class="recent-tab active" data-category="brand">
+          Brand identity
+        </button>
+        <button class="recent-tab" data-category="product">
+          Product design
+        </button>
+        <button class="recent-tab" data-category="web">Web design</button>
+        <button class="recent-tab" data-category="motion">Motion design</button>
+        <button class="recent-tab" data-category="visual">Visual design</button>
+      </div>
+      <div class="recent-grid">
+        <!-- Brand Identity Cards -->
+        <div class="recent-card" data-category="brand">
+          <div class="recent-img">
+            <img src="solux.png" alt="Brand Project 1" />
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">SolUx</span>
+            <span class="recent-tag">Branding/Web3</span>
+          </div>
+        </div>
+        <div class="recent-card" data-category="brand">
+          <div class="recent-img">
+            <img src="keikobrand.png" alt="Brand Project 2" />
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">Keiko Finance</span>
+            <span class="recent-tag">Branding/Web3</span>
+          </div>
+        </div>
+        <div class="recent-card" data-category="brand">
+          <div class="recent-img">
+            <img src="aotbrand.png" alt="Brand Project 3" />
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">AOT</span>
+            <span class="recent-tag">Branding/Web3</span>
+          </div>
+        </div>
+        <div class="recent-card" data-category="brand">
+          <div class="recent-img">
+            <img src="vallaybrand.png" alt="Brand Project 4" />
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">D-valley of DeFi</span>
+            <span class="recent-tag">Branding/Web3</span>
+          </div>
+        </div>
+
+        <!-- Product Design Cards -->
+        <div class="recent-card" data-category="product">
+          <div class="recent-img">
+            <img src="CryptoVault.png" alt="Product Project 1" />
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">CryptoVault</span>
+            <span class="recent-tag">Product design/Web3</span>
+          </div>
+        </div>
+
+        <!-- Web Design Cards -->
+        <div class="recent-card" data-category="web">
+          <div class="recent-img">
+            <img src="bulls.png" alt="Web Project 1" />
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">Base Bulls</span>
+            <span class="recent-tag">Landing Page/NFT</span>
+          </div>
+        </div>
+        <div class="recent-card" data-category="web">
+          <div class="recent-img">
+            <img src="noct.png" alt="Web Project 2" />
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">Noctcoin</span>
+            <span class="recent-tag">Landing Page</span>
+          </div>
+        </div>
+        <div class="recent-card" data-category="web">
+          <div class="recent-img">
+            <img src="fish.png" alt="Web Project 3" />
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">Goldfish on base</span>
+            <span class="recent-tag">Landing Page</span>
+          </div>
+        </div>
+        <div class="recent-card" data-category="web">
+          <div class="recent-img">
+            <img src="neiro.png" alt="Web Project 4" />
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">based Neiro</span>
+            <span class="recent-tag">Landing Page</span>
+          </div>
+        </div>
+
+        <!-- Motion Design Cards -->
+        <div class="recent-card" data-category="motion">
+          <div class="recent-img video-container">
+            <video autoplay loop muted playsinline>
+              <source src="mot11.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">Bronto</span>
+            <span class="recent-tag">Animation</span>
+          </div>
+        </div>
+        <div class="recent-card" data-category="motion">
+          <div class="recent-img video-container">
+            <video autoplay loop muted playsinline>
+              <source src="mot22.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">SwapMode</span>
+            <span class="recent-tag">Motion</span>
+          </div>
+        </div>
+
+        <!-- Visual Design Cards -->
+        <div class="recent-card" data-category="visual">
+          <div class="recent-img">
+            <img src="nativevisual.png" alt="Visual Project 1" />
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">Native</span>
+            <span class="recent-tag">Visual</span>
+          </div>
+        </div>
+        <div class="recent-card" data-category="visual">
+          <div class="recent-img">
+            <img src="Emperorvisual.png" alt="Visual Project 2" />
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">Emperor</span>
+            <span class="recent-tag">Visual</span>
+          </div>
+        </div>
+        <div class="recent-card" data-category="visual">
+          <div class="recent-img">
+            <img src="SparkDEX.png" alt="Visual Project 3" />
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">SparkDex</span>
+            <span class="recent-tag">Visual</span>
+          </div>
+        </div>
+        <div class="recent-card" data-category="visual">
+          <div class="recent-img">
+            <img src="Bronto.png" alt="Visual Project 4" />
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">Bronto</span>
+            <span class="recent-tag">Visual</span>
+          </div>
+        </div>
+        <div class="recent-card" data-category="visual">
+          <div class="recent-img">
+            <img src="Mappasaurusvisual.png" alt="Visual Project 4" />
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">Mappasaurus</span>
+            <span class="recent-tag">Visual</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+
+    <div class="white">
+      <div class="pricing" id="pricing">
+        <div class="price">
+          <div class="top">
+            <h4>Brand sprint identity</h4>
+            <div class="line"></div>
+            <h2>$1599</h2>
+          </div>
+          <div class="mid">
+            <ul class="items">
+              <li><i class="fas fa-check"></i>5x Logo revisions</li>
+
+              <li><i class="fas fa-check"></i>Logotype + Logomark</li>
+              <li>
+                <i class="fas fa-check"></i>Typography and Colours palette
+              </li>
+              <li>
+                <i class="fas fa-check"></i>Graphic elements /illustration
+              </li>
+              <li>
+                <i class="fas fa-check"></i>10 editable marketing templates
+              </li>
+              <li>
+                <i class="fas fa-check"></i>Social media profile and cover
+                images
+              </li>
+              <li><i class="fas fa-check"></i>5 Days delivery</li>
+              <li>
+                <i class="fas fa-check"></i>Brand toolkit packaged in an
+                editable Figma file
+              </li>
+            </ul>
+          </div>
+          <div class="bottom">
+            <a
+              href="https://cal.com/inspirallabs/intro-session"
+              target="_blank"
+              class="btn plans bot bigger"
+              ><span>Book a call</span></a
+            >
+            <a
+              href="http://t.me/FutureVickyX2"
+              target="_blank"
+              class="btn plans bot tele"
+              ><span>Connect on Telegram</span></a
+            >
+          </div>
+        </div>
+        <!-- big one -->
+        <div class="price big">
+          <div class="top">
+            <h4>Full creative support</h4>
+            <div class="line"></div>
+            <h2>Custom Quote</h2>
+          </div>
+          <div class="mid modd">
+            <ul class="items mod">
+              <li><i class="fas fa-check"></i>1 active request at a time</li>
+              <li><i class="fas fa-check"></i>Unlimited design requests</li>
+              <li><i class="fas fa-check"></i>2x senior designers</li>
+              <li><i class="fas fa-check"></i>Dedicated senior developer</li>
+              <li><i class="fas fa-check"></i>Brand design</li>
+              <li><i class="fas fa-check"></i>Motion design/Launch videos</li>
+              <li><i class="fas fa-check"></i>Website design</li>
+              <li>
+                <i class="fas fa-check"></i>Progress report through Async and
+                Meetings
+              </li>
+            </ul>
+          </div>
+          <div class="bottom btm">
+            <a
+              href="https://cal.com/inspirallabs/intro-session"
+              target="_blank"
+              class="btn plans bot bigger"
+              ><span>Book a call</span></a
+            >
+            <a
+              href="http://t.me/FutureVickyX2"
+              target="_blank"
+              class="btn plans bot tele"
+              ><span>Connect on Telegram</span></a
+            >
+          </div>
+        </div>
+        <!-- small again -->
+        <div class="price">
+          <div class="top">
+            <h4>Landing page</h4>
+            <div class="line"></div>
+            <h2>$2599</h2>
+          </div>
+          <div class="mid">
+            <ul class="items">
+              <li><i class="fas fa-check"></i>Custom landing page design</li>
+              <li><i class="fas fa-check"></i>Updates every 24-48 hours</li>
+              <li><i class="fas fa-check"></i>Up to 3 revision cycles</li>
+              <li>
+                <i class="fas fa-check"></i>Responsive design for desktop and
+                Mobile
+              </li>
+              <li>
+                <i class="fas fa-check"></i>Handoff-ready Figma (Dev-friendly)
+              </li>
+              <li><i class="fas fa-check"></i>Fast turnaround</li>
+            </ul>
+          </div>
+          <div class="bottom">
+            <a
+              href="https://cal.com/inspirallabs/intro-session"
+              target="_blank"
+              class="btn plans bot bigger"
+              ><span>Book a call</span></a
+            >
+            <a
+              href="http://t.me/FutureVickyX2"
+              target="_blank"
+              class="btn plans bot tele"
+              ><span>Connect on Telegram</span></a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq" id="faq">
+      <h2>FAQs</h2>
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>What's the Delivery process like?</h3>
+            <button class="toggle-btn">
+              <i class="fas fa-chevron-down"></i>
+            </button>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Once you submit your design request, we start by reviewing your
+              brief in detail to understand your goals, brand, and audience.
+              From there, we match your project with the right designer in
+              Inspiral Labs.
+
+              <br />
+
+              <br />
+
+              You’ll receive an initial concept or draft within 72 hours. We
+              then move into an iterative feedback cycle refining, adjusting,
+              and elevating every detail until the design meets your vision.
+
+              <br />
+
+              <br />
+              From start to finish, our process is transparent, collaborative,
+              and tailored, ensuring you receive high-quality, on-brand design
+              assets ready to launch.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>How do I know if I need a fixed package or a custom quote?</h3>
+            <button class="toggle-btn">
+              <i class="fas fa-chevron-down"></i>
+            </button>
+          </div>
+          <div class="faq-answer">
+            <p>
+              If your project scope fits our ready-to-go services (like brand
+              identity, UI design, or no-code development), the fixed package is
+              ideal.
+              <br />
+              If you need specialized features, advanced integrations, Motion
+              launch video, or multi-phase design + development, we’ll prepare a
+              custom quote tailored to your goals.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>Can you handle ongoing updates after launch?</h3>
+            <button class="toggle-btn">
+              <i class="fas fa-chevron-down"></i>
+            </button>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Your satisfaction is our priority. If you're not happy with the
+              final design, you can request revisions, and we'll make the
+              necessary adjustments to meet your expectations. Our process
+              includes multiple rounds of feedback to ensure you're completely
+              satisfied with the final product.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>What if I don't like the concept?</h3>
+            <button class="toggle-btn">
+              <i class="fas fa-chevron-down"></i>
+            </button>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Based on your user feedback, we work collaboratively with you,
+              refining the design until it aligns with your vision and
+              expectations. Our process includes multiple rounds of feedback to
+              ensure you're completely satisfied with the final product.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>Can I pause my subscription?</h3>
+            <button class="toggle-btn">
+              <i class="fas fa-chevron-down"></i>
+            </button>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Absolutely. You can pause your subscription anytime, no penalties,
+              no hassle. While paused, you won’t be billed, and your spot in our
+              design queue is reserved. When you’re ready to resume, we’ll pick
+              up right where we left off. This flexibility ensures you only pay
+              for design time when you truly need it.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="cta-section">
+        <video autoplay loop muted playsinline class="cta-video">
+          <source src="pricing(1).mp4" type="video/mp4" />
+        </video>
+        <div class="cta-content">
+          <h2>Thanks for looking around.</h2>
+          <p>If you scrolled this far, you know what you want</p>
+          <a href="#pricing" target="_blank" class="btn plans bigger">
+            <span>Plans and pricing</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="white">
+      <footer class="footer">
+        <div class="footer-container">
+          <div class="footer-left">
+            <div class="footer-logo">
+              <img src="whitelogo.png" alt="Inspiral Labs" />
+              <h3>Inspiral Labs</h3>
+            </div>
+          </div>
+          <div class="footer-copyright">
+            © 2025 Inspiral Labs. All rights reserved.
+          </div>
+          <div class="footer-right">
+            <a
+              href="https://x.com/InspiralLabs"
+              target="_blank"
+              class="footer-link"
+              >X</a
+            >
+            <span class="separator">|</span>
+            <a
+              href="http://t.me/FutureVickyX2"
+              target="_blank"
+              class="footer-link"
+              >Telegram</a
+            >
+            <span class="separator">|</span>
+            <a href="mailto:Hello@inspirallabs.xyz" class="footer-link"
+              >Email</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
