@@ -122,13 +122,21 @@ class ImageCarousel {
             ctaVideo.play().catch(error => {
                 console.log('Video autoplay failed:', error);
                 // If autoplay fails, show a play button or fallback
-                ctaVideo.parentElement.style.background = '#181e1c';
+                    ctaVideo.parentElement.style.background = '#181e1c';
+                    // Show the video area even if autoplay is blocked so the section isn't blank
+                    try { ctaVideo.parentElement.classList.add('video-loaded'); } catch(e){}
             });
             
             // Add loaded class when video is ready
             ctaVideo.addEventListener('loadeddata', () => {
                 ctaVideo.parentElement.classList.add('video-loaded');
             });
+            // Fallback: if loadeddata doesn't fire within 2s, reveal the section anyway
+            setTimeout(() => {
+              if (!ctaVideo.parentElement.classList.contains('video-loaded')) {
+                try { ctaVideo.parentElement.classList.add('video-loaded'); } catch(e){}
+              }
+            }, 2000);
         }
 
         // FAQ Functionality
@@ -370,10 +378,13 @@ class ImageCarousel {
       partners.innerHTML = '';
       partners.appendChild(marqueeWrapper);
 
-      // Create a clone of the marquee track for smooth infinite scroll
-      const clone = marqueeWrapper.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      partners.appendChild(clone);
+      // Create a clone of the marquee track for smooth infinite scroll on larger screens
+      // On small screens (mobile) we don't append the clone to avoid a stacked duplicate
+      if (window.innerWidth >= 768) {
+        const clone = marqueeWrapper.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        partners.appendChild(clone);
+      }
 
       marqueeInitialized = true;
     }
