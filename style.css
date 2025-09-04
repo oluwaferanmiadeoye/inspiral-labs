@@ -19,8 +19,8 @@ body,
 html {
   font-family: "Aventa Personal Use Only", sans-serif;
   scroll-behavior: smooth;
-  overflow-x: hidden;
   background-color: #000000;
+  position: relative;
 }
 
 .white {
@@ -182,7 +182,9 @@ nav ul li a:hover {
   background: var(--header-color);
   display: block;
   position: relative;
+  transition: background-color 0.3s ease;
 }
+
 .hamburger::before,
 .hamburger::after {
   content: "";
@@ -191,59 +193,151 @@ nav ul li a:hover {
   width: 22px;
   height: 2px;
   background: var(--header-color);
+  transition: transform 0.3s ease;
 }
+
 .hamburger::before {
   top: -7px;
+  transform-origin: right;
 }
+
 .hamburger::after {
   top: 7px;
+  transform-origin: right;
+}
+
+.mobile-toggle.active .hamburger {
+  background: transparent;
+}
+
+.mobile-toggle.active .hamburger::before {
+  transform: rotate(-45deg) scaleX(1.2);
+  top: -6px;
+}
+
+.mobile-toggle.active .hamburger::after {
+  transform: rotate(45deg) scaleX(1.2);
+  top: 6px;
 }
 
 .mobile-menu {
   position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  background: var(--background-color);
   display: none;
-  align-items: flex-end;
-  justify-content: center;
-  z-index: 9999;
+  z-index: 99;
+  transform: translateY(-100%);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  padding-top: 80px; /* Height of navbar */
+  will-change: transform, opacity;
+}
+
+.mobile-menu.active {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  display: block;
 }
 
 .mobile-menu-inner {
   width: 100%;
-  max-width: 420px;
-  background: var(--main-back);
-  padding: 32px;
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
-  box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.25);
+  background: var(--background-color);
+  padding: 24px;
+  position: relative;
+}
+
+.mobile-menu::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    rgba(0,0,0,0.02) 0%, 
+    rgba(0,0,0,0.1) 50%, 
+    rgba(0,0,0,0.02) 100%);
 }
 
 .mobile-links {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin: 18px 0;
+  gap: 16px;
+  margin: 8px 0 24px;
+  padding: 24px;
 }
 
 .mobile-links a {
   color: var(--header-color);
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 500;
+  padding: 16px;
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(-20px);
+  position: relative;
+  overflow: hidden;
+}
+
+.mobile-menu.active .mobile-links a {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--index) * 0.1s);
+}
+
+.mobile-links a:hover {
+  background: var(--hover-green);
+  transform: scale(1.02);
+}
+
+.mobile-links a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--dot);
+  transform: scaleY(0);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-links a:hover::before {
+  transform: scaleY(1);
 }
 
 .mobile-close {
-  background: transparent;
-  border: none;
-  font-size: 36px;
-  line-height: 1;
-  float: right;
-  cursor: pointer;
+  display: none; /* We don't need this anymore as we'll use the hamburger to toggle */
 }
 
 .mobile-cta {
-  margin-top: 10px;
-  text-align: center;
+  margin-top: 24px;
+  padding: 0 24px 32px;
+}
+
+.mobile-cta .btn {
+  width: 100%;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(45deg, #33403b, #181e1c);
+  font-size: 18px;
+}
+
+.mobile-menu.active .mobile-cta .btn {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.4s;
+}
+
+.mobile-cta .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
 }
 
 /* Responsive breakpoints (mobile-first) */
@@ -475,22 +569,55 @@ nav ul li a:hover {
   align-items: center;
   justify-content: center;
   background: #f0fff9;
-  padding: 124.3px 139.45px;
+  padding: 80px 0;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .trusted h2 {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 400;
   color: #cdcdcd;
+  margin-bottom: 40px;
+  text-align: center;
 }
 
 .partners {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.partners .marquee-track {
   display: flex;
+  gap: 40px;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 10px;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+  will-change: transform;
+}
+
+.partners .marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.partners img {
+  height: 52px;
+  opacity: 0.8;
+  filter: grayscale(0.1) contrast(1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.partners img:hover {
+  opacity: 1;
+  filter: grayscale(0) contrast(1.05);
+  transform: translateY(-2px);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 /* What we do */
@@ -1016,9 +1143,25 @@ i {
   font-size: 14px;
 }
 
-a.tele {
-  padding: 1px !important;
+.tele {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px 16px !important;
+    width: 100%;
 }
+
+.tele span {
+    width: 100%;
+    text-align: center;
+}
+
+  .tele span {
+    width: 100%;
+    text-align: center;
+  }
+
 
 .recent-works {
   background: #eafff6;

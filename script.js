@@ -284,49 +284,69 @@ class ImageCarousel {
     // Mobile menu toggle
     const mobileToggle = document.querySelector('.mobile-toggle');
     const mobileMenu = document.querySelector('.mobile-menu');
-    const mobileClose = document.querySelector('.mobile-close');
 
-    function openMobileMenu() {
-      mobileMenu.style.display = 'flex';
-      mobileMenu.setAttribute('aria-hidden', 'false');
-      mobileToggle.setAttribute('aria-expanded', 'true');
-      // lock scroll
-      document.body.style.overflow = 'hidden';
-      // focus first link
-      const firstLink = mobileMenu.querySelector('.mobile-links a');
-      if (firstLink) firstLink.focus();
-    }
-
-    function closeMobileMenu() {
-      mobileMenu.style.display = 'none';
-      mobileMenu.setAttribute('aria-hidden', 'true');
-      mobileToggle.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-      mobileToggle.focus();
+    function toggleMobileMenu() {
+      const isMenuOpen = mobileToggle.classList.contains('active');
+      
+      if (!isMenuOpen) {
+        // Opening the menu
+        mobileMenu.style.display = 'block';
+        // Force a reflow to ensure the display change takes effect
+        mobileMenu.offsetHeight;
+        mobileToggle.classList.add('active');
+        mobileMenu.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        mobileMenu.setAttribute('aria-hidden', 'false');
+        mobileToggle.setAttribute('aria-expanded', 'true');
+        
+        // Add animation delays to links
+        const links = mobileMenu.querySelectorAll('.mobile-links a');
+        links.forEach((link, index) => {
+          link.style.setProperty('--index', index + 1);
+        });
+      } else {
+        // Closing the menu
+        mobileToggle.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = '';
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        
+        // Wait for animation to finish before hiding the menu
+        setTimeout(() => {
+          if (!mobileToggle.classList.contains('active')) {
+            mobileMenu.style.display = 'none';
+          }
+        }, 500); // Match the CSS transition duration
+      }
     }
 
     if (mobileToggle && mobileMenu) {
-      mobileToggle.addEventListener('click', () => {
-        const expanded = mobileToggle.getAttribute('aria-expanded') === 'true';
-        if (expanded) closeMobileMenu(); else openMobileMenu();
+      mobileToggle.addEventListener('click', toggleMobileMenu);
+
+      // Close on clicking a link in the menu
+      mobileMenu.querySelectorAll('.mobile-links a').forEach(link => {
+        link.addEventListener('click', toggleMobileMenu);
       });
 
-      if (mobileClose) mobileClose.addEventListener('click', closeMobileMenu);
-
-      // close when clicking outside inner panel
-      mobileMenu.addEventListener('click', (e) => {
-        if (e.target === mobileMenu) closeMobileMenu();
-      });
-
-      // close on escape
+      // Close on escape key
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && mobileMenu.getAttribute('aria-hidden') === 'false') {
-          closeMobileMenu();
+        if (e.key === 'Escape' && mobileToggle.classList.contains('active')) {
+          toggleMobileMenu();
+        }
+      });
+
+      // Close when clicking outside the menu
+      document.addEventListener('click', (e) => {
+        const isClickInsideMenu = mobileMenu.contains(e.target);
+        const isClickOnToggle = mobileToggle.contains(e.target);
+        if (!isClickInsideMenu && !isClickOnToggle && mobileToggle.classList.contains('active')) {
+          toggleMobileMenu();
         }
       });
     }
 
-    /* Mobile-only marquee for .trusted .partners */
+    /* Marquee for .trusted .partners */
     let marqueeInitialized = false;
     let marqueeWrapper = null;
 
@@ -350,30 +370,14 @@ class ImageCarousel {
       partners.innerHTML = '';
       partners.appendChild(marqueeWrapper);
 
+      // Create a clone of the marquee track for smooth infinite scroll
+      const clone = marqueeWrapper.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      partners.appendChild(clone);
+
       marqueeInitialized = true;
     }
 
-    function destroyMarquee() {
-      const partners = document.querySelector('.trusted .partners');
-      if (!partners || !marqueeInitialized) return;
-      // restore original images from first half of track
-      const imgs = Array.from(marqueeWrapper.querySelectorAll('img'));
-      partners.innerHTML = '';
-      imgs.slice(0, imgs.length / 2).forEach(img => partners.appendChild(img.cloneNode(true)));
-
-      marqueeInitialized = false;
-      marqueeWrapper = null;
-    }
-
-    function checkMarquee() {
-      if (window.innerWidth <= 575) initMarquee(); else destroyMarquee();
-    }
-
-    // init on load and resize
-    checkMarquee();
-    window.addEventListener('resize', () => {
-      // throttle-ish
-      clearTimeout(window.__marqueeResize);
-      window.__marqueeResize = setTimeout(checkMarquee, 150);
-    });
+    // init marquee on load
+    initMarquee();
       });
