@@ -107,6 +107,66 @@ class ImageCarousel {
       // Initialize carousel when DOM is loaded
       document.addEventListener('DOMContentLoaded', () => {
         new ImageCarousel();
+
+        // --- Lazy-load images and defer video source loading to reduce initial payload ---
+        (function setupLazyMedia() {
+          // Images: soft lazy attributes
+          const imgs = Array.from(document.querySelectorAll('img'));
+          imgs.forEach(img => {
+            // keep critical images eager (logo)
+            if (img.closest('.logo') || img.closest('.progress-indicators')) {
+              img.loading = 'eager';
+            } else {
+              img.loading = 'lazy';
+            }
+            img.decoding = 'async';
+          });
+
+          // Videos: defer heavy source loading until the element is visible
+          const videos = Array.from(document.querySelectorAll('video'));
+          videos.forEach(video => {
+            // store original source URLs and remove them to avoid immediate download
+            Array.from(video.querySelectorAll('source')).forEach(s => {
+              if (s.src) {
+                s.dataset.src = s.src;
+                s.removeAttribute('src');
+              }
+            });
+            // avoid browser preloading full video
+            try { video.preload = 'none'; } catch (e) {}
+          });
+
+          // Use IntersectionObserver to load videos when they enter viewport
+          if ('IntersectionObserver' in window) {
+            const vidObserver = new IntersectionObserver((entries, obs) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  const v = entry.target;
+                  Array.from(v.querySelectorAll('source')).forEach(s => {
+                    if (s.dataset.src && !s.src) s.src = s.dataset.src;
+                  });
+                  // instruct browser to load the now-assigned sources
+                  try { v.load(); } catch (e) {}
+                  // autoplay if originally intended
+                  if (v.hasAttribute('autoplay') || v.dataset.autoplay === 'true') {
+                    v.play().catch(() => {});
+                  }
+                  obs.unobserve(v);
+                }
+              });
+            }, { threshold: 0.5 });
+
+            videos.forEach(v => vidObserver.observe(v));
+          } else {
+            // fallback: restore sources immediately
+            videos.forEach(v => {
+              Array.from(v.querySelectorAll('source')).forEach(s => {
+                if (s.dataset.src && !s.src) s.src = s.dataset.src;
+              });
+              try { v.load(); } catch (e) {}
+            });
+          }
+        })();
         
         // Handle CTA video background
         const ctaVideo = document.querySelector('.cta-video');
