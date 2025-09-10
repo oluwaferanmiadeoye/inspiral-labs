@@ -76,7 +76,7 @@ class ImageCarousel {
     if (this.autoPlayInterval) clearInterval(this.autoPlayInterval);
     this.autoPlayInterval = setInterval(() => {
       this.nextSlide();
-    }, 4000);
+    }, 2000);
   }
 
   pauseAutoPlay() {
